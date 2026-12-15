@@ -45,6 +45,7 @@ const body=async()=>{let s='';for await(const c of req){s+=c;if(s.length>2000000
 if(p==='/api/login'&&req.method==='POST'){const b=await body();if(!process.env.ADMIN_PASSWORD||b.password!==process.env.ADMIN_PASSWORD)return send(res,401,{error:'Giriş başarısız'});const t=crypto.randomBytes(32).toString('hex');sessions.set(t,Date.now()+86400000);res.setHeader('Set-Cookie','session='+t+'; HttpOnly; Secure; SameSite=Strict; Path=/; Max-Age=86400');return send(res,200,{ok:true})}
 if(p==='/api/public')return send(res,200,{settings:db.settings,articles:db.articles.filter(a=>a.status==='published').map(({source,...a})=>a)});
 if(p==='/api/admin'){if(!auth())return send(res,401,{error:'Giriş gerekli'});if(req.method==='GET')return send(res,200,db);if(req.method==='POST'){const b=await body();if(!Array.isArray(b.articles)||!b.settings)return send(res,400,{error:'Geçersiz veri'});await save(b);return send(res,200,{ok:true})}}
+if(p==='/opening-banner.png')return send(res,200,fs.readFileSync(path.join(__dirname,'görsel_2026-12-15_152227030.png')),'image/png');
 if(p==='/'||p==='/admin'||p.startsWith('/haber/'))return send(res,200,fs.readFileSync(path.join(__dirname,'index.html')),'text/html; charset=utf-8');
 return send(res,404,{error:'Bulunamadı'});
 }catch(e){return send(res,500,{error:'İşlem başarısız'})}});
