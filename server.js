@@ -88,6 +88,7 @@ if(p==='/api/admin'){if(!auth())return send(res,401,{error:'Giriş gerekli'});if
   return send(res,200,{ok:true,_revision:revision});
  });
 }}
+if(p==='/site-logo.webp')return send(res,200,fs.readFileSync(path.join(__dirname,'site-logo.webp')),'image/webp');
 if(p==='/opening-banner.png')return send(res,200,fs.readFileSync(path.join(__dirname,'görsel_2026-12-15_152227030.png')),'image/png');
 if(p==='/'||p==='/admin'||p.startsWith('/haber/'))return send(res,200,fs.readFileSync(path.join(__dirname,'index.html')),'text/html; charset=utf-8');
 return send(res,404,{error:'Bulunamadı'});
